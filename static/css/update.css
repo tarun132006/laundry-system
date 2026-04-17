@@ -1,0 +1,52 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+select {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    background: rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    outline: none;
+    font-size: 14px;
+    color: #1f2a44;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+button {
+    padding: 10px 18px;
+    background: rgba(0, 123, 255, 0.8);
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+
+    cursor: pointer;
+    font-weight: 600;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: rgba(0, 123, 255, 0.95);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}

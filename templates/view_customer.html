@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Customer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/view.css') }}">
+</head>
+<body>
+
+    <h1>Customer Details</h1>
+
+    <p><strong>Name:</strong> {{ customer['name'] }}</p>
+    <p><strong>Phone:</strong> {{ customer['phone'] }}</p>
+    <p><strong>Email:</strong> {{ customer['email'] or '—' }}</p>
+    <p><strong>Address:</strong> {{ customer['address'] or '—' }}</p>
+
+    <h2>Order History</h2>
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>Garments</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Est. Delivery</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+        {% for order in orders %}
+        <tr>
+            <td>#{{ order['id'] }}</td>
+            <td>
+                {% if order['items_parsed'] %}
+                    <ul style="margin:0; padding-left:16px;">
+                    {% for item in order['items_parsed'] %}
+                        <li>{{ item['garment'].title() }} × {{ item['quantity'] }} — ₹{{ item['subtotal'] }}</li>
+                    {% endfor %}
+                    </ul>
+                {% else %}
+                    {{ order['items'] }}
+                {% endif %}
+            </td>
+            <td>₹{{ order['total_price'] }}</td>
+            <td><span class="badge {{ order['status'].replace(' ', '-') }}">{{ order['status'].upper() }}</span></td>
+            <td>{{ order['estimated_delivery'] or '—' }}</td>
+            <td>{{ order['created_at'] }}</td>
+            <td>
+                <a href="/update_status/{{ order['id'] }}">Update</a> |
+                <a href="/delete_order/{{ order['id'] }}" onclick="return confirm('Delete?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+</body>
+</html>

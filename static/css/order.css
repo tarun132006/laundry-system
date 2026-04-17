@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+}
+
+select, input {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    outline: none;
+    color: #1f2a44;
+    font-size: 14px;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+button {
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition: all 0.2s ease;
+}
+
+.add-btn {
+    background: rgba(40, 167, 69, 0.8);
+    color: white;
+}
+
+.add-btn:hover {
+    background: rgba(40, 167, 69, 0.95);
+    transform: translateY(-2px);
+}
+
+.submit-btn {
+    background: rgba(0, 123, 255, 0.8);
+    color: white;
+}
+
+.submit-btn:hover {
+    background: rgba(0, 123, 255, 0.95);
+    transform: translateY(-2px);
+}
+
+.remove-btn {
+    background: rgba(220, 53, 69, 0.85);
+    color: white;
+    padding: 6px 12px;
+}
+
+.remove-btn:hover {
+    background: rgba(220, 53, 69, 1);
+    transform: scale(1.05);
+}
+
+table {
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 10px;
+    color: #1f2a44;
+}
+
+th {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+#total-display {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #1f2a44;
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Order</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/order.css') }}">
+</head>
+<body>
+
+    <h1>Add New Order</h1>
+
+    <form method="POST" action="/add_order" id="orderForm">
+        <label>Customer *</label><br>
+        <select name="customer_id" required>
+            <option value="">-- Select Customer --</option>
+            {% for customer in customers %}
+                <option value="{{ customer['id'] }}">{{ customer['name'] }} ({{ customer['phone'] }})</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Estimated Delivery Date</label><br>
+        <input type="date" name="estimated_delivery"><br><br>
+
+        <h3>Garments</h3>
+        <table id="garmentTable">
+            <tr>
+                <th>Garment</th>
+                <th>Quantity</th>
+                <th>Price per item</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+            <tr class="garment-row">
+                <td>
+                    <select name="garment[]" class="garment-select" required>
+                        <option value="">-- Select --</option>
+                        {% for garment, price in garment_prices.items() %}
+                            <option value="{{ garment }}" data-price="{{ price }}">{{ garment.title() }} (₹{{ price }})</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td><input type="number" name="quantity[]" class="qty-input" min="1" value="1" style="width:60px" required></td>
+                <td class="price-cell">₹0</td>
+                <td class="subtotal-cell">₹0</td>
+                <td><button type="button" class="remove-btn" onclick="removeRow(this)">✕</button></td>
+            </tr>
+        </table>
+
+        <button type="button" class="add-btn" onclick="addRow()">+ Add Garment</button><br><br>
+
+        <div id="total-display">Total: ₹<span id="grand-total">0</span></div>
+
+        <button type="submit" class="submit-btn">Place Order</button>
+    </form>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+    <script>
+        const garmentPrices = {{ garment_prices | tojson }};
+
+        function updateTotals() {
+            let grand = 0;
+            document.querySelectorAll('.garment-row').forEach(row => {
+                const select = row.querySelector('.garment-select');
+                const qty = parseInt(row.querySelector('.qty-input').value) || 0;
+                const price = garmentPrices[select.value] || 0;
+                const subtotal = price * qty;
+                row.querySelector('.price-cell').textContent = '₹' + price;
+                row.querySelector('.subtotal-cell').textContent = '₹' + subtotal;
+                grand += subtotal;
+            });
+            document.getElementById('grand-total').textContent = grand;
+        }
+
+        function addRow() {
+            const table = document.getElementById('garmentTable');
+            const firstRow = document.querySelector('.garment-row');
+            const newRow = firstRow.cloneNode(true);
+            newRow.querySelector('.garment-select').value = '';
+            newRow.querySelector('.qty-input').value = 1;
+            newRow.querySelector('.price-cell').textContent = '₹0';
+            newRow.querySelector('.subtotal-cell').textContent = '₹0';
+            table.appendChild(newRow);
+            attachListeners(newRow);
+        }
+
+        function removeRow(btn) {
+            const rows = document.querySelectorAll('.garment-row');
+            if (rows.length > 1) {
+                btn.closest('.garment-row').remove();
+                updateTotals();
+            }
+        }
+
+        function attachListeners(row) {
+            row.querySelector('.garment-select').addEventListener('change', updateTotals);
+            row.querySelector('.qty-input').addEventListener('input', updateTotals);
+        }
+
+        document.querySelectorAll('.garment-row').forEach(attachListeners);
+    </script>
+
+</body>
+</html>
